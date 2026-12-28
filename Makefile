@@ -5,15 +5,12 @@
 # wcm, 2008.01.04 - 2011.01.31
 # ===
 
-# build configuration (not used in this makefile):
-#include ./conf.mk
-
 PROJLIBS = \
  ./_done.lasagna \
 
 PROJAPPS = \
  ./_done.perpapps \
- ./_done.runtools \
+ #./_done.runtools \
 
 ## default target:
 all: ./_done.all
@@ -22,19 +19,19 @@ all: ./_done.all
 
 ## lasagna:
 lasagna: ./_done.lasagna
-./_done.lasagna: conf.mk
+./_done.lasagna:
 	cd lasagna && $(MAKE)
 	touch $@
 
 ## perp:
 perpapps: ./_done.perpapps
-./_done.perpapps: conf.mk $(PROJLIBS)
+./_done.perpapps: $(PROJLIBS)
 	cd perp && $(MAKE)
 	touch $@
 
 ## runtools:
 runtools: ./_done.runtools
-./_done.runtools: conf.mk $(PROJLIBS)
+./_done.runtools: $(PROJLIBS)
 	cd runtools && $(MAKE)
 	touch $@
 
